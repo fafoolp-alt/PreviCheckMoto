@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Pré-inspection moto et deux-roues pour atelier indépendant.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Prévi Check Moto</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--orange:#ed3d16;--muted:#a9a9a9;--line:#333;--ok:#27ae60;--warn:#f0a52b;--bad:#e34b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 14px;background:#050505;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:62px;height:62px;border-radius:12px;background:#181818;border:1px solid #444;display:grid;place-items:center;font-size:34px}
+.brand h1{font-size:21px;margin:0;letter-spacing:.3px}.brand small{color:#bbb;letter-spacing:1.5px}
+main{max-width:900px;margin:auto;padding:16px 14px 100px}.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0}.tabs button{white-space:nowrap}
+button,.btn{border:0;border-radius:11px;padding:12px 14px;background:var(--panel2);color:white;font-weight:650;font-size:14px;cursor:pointer}
+button.primary{background:var(--orange)}button.ghost{background:transparent;border:1px solid var(--line)}button:disabled{opacity:.45}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+label{display:block;color:#ddd;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#101010;color:#fff;font:inherit}
+textarea{min-height:76px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#333;font-size:11px;color:#ddd}
+.category{margin:12px 0;padding:0;overflow:hidden}.category-head{display:flex;align-items:stretch;gap:6px;background:#202020}.category-head .category-toggle{flex:1;min-width:0}.category-all-ok{background:#303030;border:1px solid #555;border-radius:9px;padding:8px 10px;margin:6px;font-size:11px;white-space:nowrap;color:#ddd}.category-all-ok.done{background:#145b35;border-color:#27ae60;color:#fff}.category-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#202020;border-radius:0;padding:15px;font-size:15px}.category-toggle .arrow{color:#ff9b80;font-size:18px}
+.category-content{padding:0 13px 10px}.item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0;background:#151515}
+.itemtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.itemname{font-weight:650}
+.statuses{display:flex;gap:6px;margin-top:9px}.statuses button{flex:1;padding:9px 5px;font-size:12px;border:1px solid #444}
+.statuses .selected.ok{background:#145b35;border-color:#27ae60}.statuses .selected.def{background:#70251f;border-color:#e34b43}.statuses .selected.nc{background:#444;border-color:#888}
+.defect-link{color:#ff9b80;font-size:12px;margin-top:8px;background:none;padding:3px}
+.hidden{display:none!important}.stats{display:flex;gap:8px}.stat{flex:1;background:#111;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#aaa}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:120px}
+.photo-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.photo-preview img{width:84px;height:84px;object-fit:cover;border-radius:9px;border:1px solid #555}
+footer{position:fixed;bottom:0;left:0;right:0;background:#090909;border-top:1px solid #333;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}footer button{flex:1}
+dialog{background:#1b1b1b;color:white;border:1px solid #555;border-radius:16px;width:min(94vw,560px);max-height:90vh;overflow:auto;padding:18px}
+dialog::backdrop{background:#000b}.close{float:right;background:#333}
+.notice{background:#2c2115;border:1px solid #77501c;color:#ffd69a;padding:10px;border-radius:10px;font-size:12px;margin:10px 0}
+.help summary{cursor:pointer;color:#ff9b80;font-weight:700;font-size:16px}.help p,.help li{font-size:13px;color:#ddd;line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.brand h1{font-size:18px}.logo{width:54px;height:54px}}
+@media print{body{background:white;color:#111}header,footer,.tabs,.no-print,button{display:none!important}.card,.item{background:white;color:#111;border:1px solid #ccc;break-inside:avoid}input,textarea,select{border:0;color:#111;background:white;padding:2px}.muted{color:#555}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">🏍️</div><div><h1>PRÉVI CHECK MOTO</h1><small>INSPECTION DEUX-ROUES · ATELIER</small></div></div></header>
+<main>
+<div class="tabs no-print"><button class="primary" id="tabNew">Nouveau contrôle</button><button id="tabHistory">Historique</button></div>
+<section id="newView">
+<details class="card help no-print"><summary>ℹ️ Comment utiliser Prévi Check Moto ?</summary>
+<p>Prévi Check Moto est un outil d'aide à la pré-inspection en atelier. Il permet de relever l'état apparent d'une moto, d'un scooter ou d'un autre deux-roues motorisé.</p>
+<ul><li>Renseigne l'identification du véhicule et le kilométrage.</li><li>Déplie chaque famille de contrôle puis sélectionne OK, Défaut ou N/C.</li><li>Pour un défaut, ajoute une description, une gravité, une observation et des photos.</li><li>Enregistre le contrôle pour le retrouver dans l'historique.</li><li>Depuis l'historique, tu peux revoir le rapport ou rouvrir le contrôle pour le modifier.</li><li>Le bouton Rapport PDF ouvre l'aperçu d'impression du téléphone : choisis « Enregistrer au format PDF » si tu veux un fichier.</li></ul>
+<p><b>Important :</b> il s'agit d'une pré-inspection visuelle et fonctionnelle, pas d'un procès-verbal de contrôle technique réglementaire. Les points N/C sont à vérifier selon l'équipement et le type de deux-roues.</p>
+</details>
+<div class="card">
+<h2>1. Identification du deux-roues</h2>
+<div class="grid">
+<div><label>Immatriculation</label><input id="plate" placeholder="AA-123-AA" autocapitalize="characters"></div>
+<div><label>Kilométrage</label><input id="mileage" type="number" placeholder="Ex. 28500"></div>
+<div><label>Type de véhicule</label><select id="type"><option>Moto</option><option>Scooter</option><option>Cyclomoteur 50 cm³</option><option>Moto électrique</option><option>Scooter électrique</option><option>Autre deux-roues</option></select></div>
+<div><label>Cylindrée / puissance</label><input id="capacity" placeholder="Ex. 650 cm³ / 11 kW"></div>
+<div><label>Marque</label><input id="make" placeholder="Ex. Yamaha"></div>
+<div><label>Modèle</label><input id="model" placeholder="Ex. MT-07"></div>
+<div><label>Version / motorisation</label><input id="version" placeholder="Ex. ABS, injection..."></div>
+<div><label>Année</label><input id="year" type="number" placeholder="Ex. 2020"></div>
+<div><label>Client</label><input id="client" placeholder="Nom du client"></div>
+<div><label>Date du contrôle</label><input id="date" type="date"></div>
+</div>
+<div class="actions" style="margin-top:12px"><button class="primary" id="startBtn">Démarrer le contrôle</button></div>
+</div>
+<div id="checkArea" class="hidden">
+<div class="card"><div class="itemtop"><h2>2. Points de contrôle</h2><span class="pill" id="vehicleBadge">Véhicule</span></div>
+<div class="stats"><div class="stat"><b id="okCount">0</b><span>Conformes</span></div><div class="stat"><b id="defCount">0</b><span>Défauts</span></div><div class="stat"><b id="ncCount">0</b><span>Non contrôlés</span></div></div>
+<p class="muted">Déplie une catégorie pour afficher ses points. Les points non vérifiés restent N/C.</p></div>
+<div id="categories"></div>
+<div class="card"><h2>3. Défauts consignés</h2><div id="defectList" class="muted">Aucun défaut pour le moment.</div><div class="actions" style="margin-top:12px"><button id="saveBtn" class="primary">💾 Enregistrer le contrôle</button><button id="pdfBtn">📄 Rapport PDF</button></div></div>
+</div>
+</section>
+<section id="historyView" class="hidden"><div class="card"><h2>Historique des contrôles</h2><div class="muted">Les contrôles sont enregistrés dans le navigateur de cet appareil.</div><div id="historyList" style="margin-top:10px">Aucun contrôle enregistré.</div></div></section>
+</main>
+<footer class="no-print"><button id="footerSave">💾 Enregistrer</button><button class="primary" id="footerPdf">📄 Rapport PDF</button></footer>
+<dialog id="defectDialog">
+<button class="close" id="closeDialog">✕</button><h2>Ajouter / modifier un défaut</h2>
+<label>Catégorie</label><input id="dCategory" readonly><label>Élément contrôlé</label><input id="dElement" readonly>
+<label>Défaut constaté</label><input id="dTitle" placeholder="Ex. jeu roulement, fuite fourche...">
+<label>Gravité</label><select id="dSeverity"><option>Mineur</option><option selected>Important</option><option>Critique</option><option>À surveiller</option></select>
+<label>Observation / intervention à prévoir</label><textarea id="dNote" placeholder="Précisions..."></textarea>
+<label>Photos (jusqu'à 5)</label><input id="dPhotos" type="file" accept="image/*" capture="environment" multiple><div id="photoPreview" class="photo-preview"></div>
+<div class="actions" style="margin-top:14px"><button id="cancelDefect">Annuler</button><button class="primary" id="confirmDefect">Enregistrer le défaut</button></div>
+</dialog>
+<dialog id="reportDialog">
+<button class="close no-print" id="closeReport">Fermer ✕</button><h2 class="no-print">Aperçu du rapport</h2>
+<div id="reportPreview"></div>
+<div class="actions no-print" style="margin-top:14px"><button class="primary" id="printPreview">🖨️ Imprimer / Enregistrer en PDF</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const categories={
+"Identification et documents":["Concordance immatriculation / véhicule","Plaque d'immatriculation et fixation","Numéro VIN / frappe à froid (si accessible)","État apparent du cadre et numéro de série",],
+"Direction et poste de pilotage":["Guidon et fixations","Butées de direction","Colonne / roulements de direction (jeu, point dur)","Poignées et embouts de guidon","Leviers de frein et d'embrayage","Câbles et commandes","Commodo gauche et droit","Rétroviseurs et fixations"],
+"Freinage":["Levier et commande de frein avant","Pédale et commande de frein arrière","Disque(s) avant : usure, voile, état","Disque arrière : usure, voile, état","Plaquettes avant","Plaquettes arrière","Étriers et fixations","Durites / flexibles / raccords","Maître-cylindre avant","Maître-cylindre arrière","Niveau et état du liquide de frein","Frein de stationnement (si équipé)","ABS : voyant et fonctionnement apparent (si équipé)"],
+"Suspensions et partie-cycle":["Fourche avant : fuites et état des tubes","Joints spi de fourche","Fonctionnement de la fourche","Amortisseur(s) arrière : fuite et état","Biellettes / basculeur (si équipé)","Bras oscillant et axe","Roulements de roues","Roulements de direction","Cadre : déformation, fissure, corrosion visible","Béquille latérale et contacteur","Béquille centrale (si équipée)"],
+"Roues et pneumatiques":["Pneu avant : usure et état","Pneu arrière : usure et état","Jantes : choc, fissure, déformation","Axes et fixations de roues","TPMS / contrôle pression (si équipé)"],
+"Transmission":["Chaîne : tension et lubrification (si équipée)","Kit chaîne : pignon, couronne, usure","Courroie et poulies (si équipée)","Transmission par cardan : fuite et jeu (si équipée)","Embrayage : commande et garde","Embrayage : patinage / bruit (essai si possible)","Boîte de vitesses : sélection apparente","Protection de chaîne / carter"],
+"Moteur et refroidissement":["Démarrage à froid (si possible)","Ralenti et stabilité moteur","Bruits anormaux apparents","Fuites d'huile moteur","Niveau d'huile moteur","Liquide de refroidissement (si équipé)","Radiateur, durites et ventilateur (si équipé)","Admission / filtre à air (contrôle accessible)","Circuit carburant et durites","Réservoir, bouchon et fixation","État apparent des supports moteur"],
+"Échappement et émissions":["Collecteur et ligne d'échappement","Silencieux et fixation","Fuites / perforations de la ligne","État du catalyseur (si équipé, contrôle apparent)","Bruit anormal / modification apparente"],
+"Éclairage et signalisation":["Feu de croisement","Feu de route","Feu de position avant","Feu arrière / feu de position","Feu stop avant","Feu stop arrière","Clignotants avant et arrière","Éclairage de plaque","Catadioptres et réflecteurs","Avertisseur sonore"],
+"Électricité et équipements":["Batterie : fixation et état apparent","Charge alternateur (si contrôlée)","Faisceau et connecteurs visibles","Démarreur et coupe-circuit","Voyants et témoins au tableau de bord","Compteur / affichage / kilométrage","Prise USB / accessoires (si équipé)","Antidémarrage / clé (si équipé)"],
+"Carrosserie et équipements":["Carénages et éléments de carrosserie","Garde-boue avant et arrière","Selle et verrouillage","Réservoir : état et fixation","Poignées passager / poignées de maintien","Repose-pieds conducteur","Repose-pieds passager","Levier / pédale : embouts et protections","Pare-brise / bulle (si équipé)","Top-case / valises / supports (si équipés)","Rétroviseurs : visibilité et état"],
+"Équipements de sécurité et essai":["Poignée d'accélérateur : rotation et retour","Coupe-circuit moteur",]
+};
+let states={}, defects=[], currentItem=null, editDefectIndex=-1, photos=[], editingHistoryIndex=-1;
+const today=new Date().toISOString().slice(0,10);$('date').value=today;
+function renderCategories(){
+ const root=$('categories');root.innerHTML='';
+ Object.entries(categories).forEach(([cat,items],idx)=>{
+  const section=document.createElement('div');section.className='card category';
+  const head=document.createElement('div');head.className='category-head';
+  const btn=document.createElement('button');btn.className='category-toggle';btn.innerHTML=`<span>${cat} <span class="pill">${items.length} points</span></span><span class="arrow">＋</span>`;
+  const allOk=document.createElement('button');
+  const categoryIsOk=items.length>0&&items.every(item=>states[cat+'|||'+item]==='ok');
+  allOk.className='category-all-ok'+(categoryIsOk?' done':'');
+  allOk.textContent=categoryIsOk?'☑ Conforme':'☐ Tout conforme';
+  allOk.title='Cocher pour marquer tous les points de cette catégorie comme conformes';
+  const content=document.createElement('div');content.className='category-content hidden';
+  btn.onclick=()=>{content.classList.toggle('hidden');btn.querySelector('.arrow').textContent=content.classList.contains('hidden')?'＋':'−'};
+  allOk.onclick=()=>{items.forEach(item=>{const key=cat+'|||'+item;states[key]='ok';defects=defects.filter(d=>!(d.cat===cat&&d.item===item));});renderCategories();renderDefects();updateStats();};
+  items.forEach(item=>{
+   const key=cat+'|||'+item,status=states[key]||'nc';
+   const el=document.createElement('div');el.className='item';
+   const top=document.createElement('div');top.className='itemtop';top.innerHTML=`<span class="itemname">${item}</span><span class="pill">${status==='ok'?'Conforme':status==='def'?'Défaut':'N/C'}</span>`;el.append(top);
+   const bar=document.createElement('div');bar.className='statuses';
+   [['ok','OK'],['def','Défaut'],['nc','N/C']].forEach(([v,label])=>{const b=document.createElement('button');b.textContent=label;b.className=(status===v?'selected ':'')+v;b.onclick=()=>setStatus(key,cat,item,v);bar.append(b)});
+   el.append(bar);
+   if(status==='def'){const b=document.createElement('button');b.className='defect-link';b.textContent='+ Consigner / modifier le défaut';b.onclick=()=>openDefect(cat,item);el.append(b)}
+   content.append(el);
+  });
+  head.append(btn,allOk);section.append(head,content);root.append(section);
+ });
+ updateStats();
+}
+function setStatus(key,cat,item,v){states[key]=v;if(v==='def')openDefect(cat,item);renderCategories()}
+function updateStats(){let vals=Object.values(states);$('okCount').textContent=vals.filter(x=>x==='ok').length;$('defCount').textContent=defects.length;$('ncCount').textContent=Object.values(categories).flat().length-vals.filter(x=>x==='ok'||x==='def').length}
+function openDefect(cat,item){
+ currentItem={cat,item};editDefectIndex=defects.findIndex(d=>d.cat===cat&&d.item===item);
+ const d=editDefectIndex>=0?defects[editDefectIndex]:null;photos=d?[...(d.photos||[])]:[];
+ $('dCategory').value=cat;$('dElement').value=item;$('dTitle').value=d?.title||'';$('dNote').value=d?.note||'';$('dSeverity').value=d?.severity||'Important';$('dPhotos').value='';renderPhotoPreview();$('defectDialog').showModal();
+}
+$('dPhotos').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,5-photos.length)){const data=await compressImage(f);photos.push(data)}renderPhotoPreview()});
+function compressImage(file){return new Promise(resolve=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.onerror=()=>{URL.revokeObjectURL(url);resolve('')};img.src=url})}
+function renderPhotoPreview(){$('photoPreview').innerHTML=photos.map(p=>`<img src="${p}">`).join('')}
+$('closeDialog').onclick=$('cancelDefect').onclick=()=>$('defectDialog').close();
+$('confirmDefect').onclick=()=>{if(!$('dTitle').value.trim()){alert('Indique le défaut constaté.');return}const d={cat:currentItem.cat,item:currentItem.item,title:$('dTitle').value.trim(),severity:$('dSeverity').value,note:$('dNote').value.trim(),photos:[...photos]};if(editDefectIndex>=0)defects[editDefectIndex]=d;else defects.push(d);$('defectDialog').close();renderDefects();updateStats();renderCategories()};
+function renderDefects(){$('defectList').innerHTML=defects.length?defects.map((d,i)=>`<div class="item"><div class="itemtop"><b>${d.item}</b><span class="pill">${d.severity}</span></div><div class="muted">${d.cat} · ${d.title}</div><div>${d.note||''}</div><div class="photo-preview">${(d.photos||[]).map(p=>`<img src="${p}">`).join('')}</div><button class="defect-link" onclick="removeDefect(${i})">Supprimer ce défaut</button></div>`).join(''):'Aucun défaut pour le moment.'}
+window.removeDefect=i=>{defects.splice(i,1);renderDefects();updateStats()};
+function vehicle(){return {plate:$('plate').value.trim().toUpperCase(),mileage:$('mileage').value,type:$('type').value,capacity:$('capacity').value,make:$('make').value,model:$('model').value,version:$('version').value,year:$('year').value,client:$('client').value,date:$('date').value}}
+function snapshot(){return {vehicle:vehicle(),states:{...states},defects:JSON.parse(JSON.stringify(defects)),updated:new Date().toISOString()}}
+function save(){
+ const v=vehicle();if(!v.plate&&!v.make&&!v.model){alert('Renseigne au minimum l’immatriculation ou la marque et le modèle.');return}
+ let all=JSON.parse(localStorage.getItem('pcm_history')||'[]');
+ const snap=snapshot();
+ if(editingHistoryIndex>=0){all[editingHistoryIndex]=snap;alert('Contrôle mis à jour dans l’historique.')}
+ else{all.unshift(snap);alert('Contrôle enregistré dans l’historique de cet appareil.')}
+ localStorage.setItem('pcm_history',JSON.stringify(all));editingHistoryIndex=editingHistoryIndex>=0?editingHistoryIndex:-1;renderHistory();
+}
+$('startBtn').onclick=()=>{if(!$('plate').value.trim()&&!$('make').value.trim()&&!$('model').value.trim()){alert('Renseigne au minimum l’immatriculation ou la marque et le modèle.');return}$('checkArea').classList.remove('hidden');$('vehicleBadge').textContent=[$('plate').value.toUpperCase(),$('make').value,$('model').value].filter(Boolean).join(' · ')||'Deux-roues';renderCategories();renderDefects()};
+$('saveBtn').onclick=save;$('footerSave').onclick=save;
+function reportHTML(data=snapshot()){
+ const v=data.vehicle, st=data.states||{}, ds=data.defects||[];
+ const total=Object.values(categories).flat().length,ok=Object.values(st).filter(x=>x==='ok').length,def=ds.length,nc=total-Object.values(st).filter(x=>x==='ok'||x==='def').length;
+ const rows=Object.entries(categories).map(([cat,items])=>{const vals=items.map(item=>st[cat+'|||'+item]||'nc');return `<tr><td>${cat}</td><td>${vals.filter(x=>x==='ok').length}</td><td>${vals.filter(x=>x==='def').length}</td><td>${vals.filter(x=>x==='nc').length}</td></tr>`}).join('');
+ const defectsHtml=ds.map((d,i)=>`<article class="defect"><b>${i+1}. ${d.cat} — ${d.item}</b><strong>${d.severity}</strong><p><b>${d.title}</b></p>${d.note?`<p>${d.note}</p>`:''}<div class="photos">${(d.photos||[]).map(p=>`<img src="${p}">`).join('')}</div></article>`).join('');
+ const details=Object.entries(categories).map(([cat,items])=>{const pts=items.map(item=>{const s=st[cat+'|||'+item]||'nc';return `<li>${item} : <b>${s==='ok'?'OK':s==='def'?'DÉFAUT':'N/C'}</b></li>`}).join('');return `<h3>${cat}</h3><ul>${pts}</ul>`}).join('');
+ return `<div class="print-report"><style>
+ .print-report{font:12px Arial,sans-serif;color:#171717;background:#fff;padding:12px}.print-report h1{font-size:20px;margin:0}.print-report h2{font-size:15px;margin:14px 0 6px}.print-report h3{font-size:12px;margin:10px 0 4px;border-bottom:1px solid #ccc;padding-bottom:3px}.print-report .head{border-bottom:3px solid #ed3d16;padding-bottom:8px;display:flex;justify-content:space-between}.print-report .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#eee;padding:8px;margin:10px 0}.print-report .stats{display:flex;gap:8px}.print-report .stats span{background:#eee;padding:7px;flex:1;text-align:center}.print-report table{width:100%;border-collapse:collapse}.print-report td,.print-report th{border:1px solid #aaa;padding:5px;text-align:left}.print-report .defect{border:1px solid #aaa;border-left:3px solid #ed3d16;padding:7px;margin:7px 0;break-inside:avoid}.print-report .defect strong{float:right;color:#a52c1a}.print-report p{margin:5px 0}.print-report .photos img{width:70px;height:55px;object-fit:cover;margin:3px}.print-report ul{margin:3px 0;padding-left:18px;columns:2}.print-report li{font-size:9px;margin:2px 0}.print-report .foot{font-size:9px;color:#555;border-top:1px solid #aaa;margin-top:12px;padding-top:6px}
+ </style><div class="head"><div><h1>PRÉVI CHECK MOTO</h1><b>FICHE DE PRÉ-INSPECTION DEUX-ROUES</b></div><div style="font-size:30px">🏍️</div></div>
+ <div class="meta"><div><b>Immatriculation</b><br>${v.plate||'—'}</div><div><b>Type</b><br>${v.type||'—'}</div><div><b>Kilométrage</b><br>${v.mileage||'—'} km</div><div><b>Marque / modèle</b><br>${[v.make,v.model].filter(Boolean).join(' ')||'—'}</div><div><b>Cylindrée / puissance</b><br>${v.capacity||'—'}</div><div><b>Année</b><br>${v.year||'—'}</div><div><b>Version</b><br>${v.version||'—'}</div><div><b>Client</b><br>${v.client||'—'}</div><div><b>Date</b><br>${v.date||'—'}</div></div>
+ <div class="stats"><span><b>${ok}</b><br>Conformes</span><span><b>${def}</b><br>Défauts</span><span><b>${nc}</b><br>Non contrôlés</span></div>
+ <h2>Récapitulatif par catégorie</h2><table><tr><th>Catégorie</th><th>OK</th><th>Défauts</th><th>N/C</th></tr>${rows}</table>
+ <h2>Défauts constatés (${def})</h2>${defectsHtml||'<p>Aucun défaut consigné.</p>'}
+ <h2>Détail des points de contrôle</h2>${details}
+ <div class="foot">Prévi Check Moto — document de pré-inspection atelier. Ne constitue pas un procès-verbal de contrôle technique réglementaire. Les contrôles conditionnels « si équipé » sont à adapter au véhicule.</div></div>`;
+}
+function showReport(data=snapshot()){
+ $('reportPreview').innerHTML=reportHTML(data);$('reportDialog').showModal();
+}
+$('pdfBtn').onclick=$('footerPdf').onclick=()=>showReport();
+$('closeReport').onclick=()=>$('reportDialog').close();
+$('printPreview').onclick=()=>{const w=window.open('','_blank');if(!w){alert('Autorise les fenêtres pop-up, ou ouvre le rapport puis utilise le menu Imprimer du navigateur.');return}w.document.open();w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport Prévi Check Moto</title><style>@page{size:A4;margin:10mm}body{margin:0}button{display:none}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+ $('reportPreview').innerHTML+'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker non disponible:', err));
+  });
+}
+</script>
+</body></html>');w.document.close()};
+$('tabNew').onclick=()=>{$('newView').classList.remove('hidden');$('historyView').classList.add('hidden');$('tabNew').className='primary';$('tabHistory').className=''};
+$('tabHistory').onclick=()=>{$('newView').classList.add('hidden');$('historyView').classList.remove('hidden');$('tabHistory').className='primary';$('tabNew').className='';renderHistory()};
+function renderHistory(){const arr=JSON.parse(localStorage.getItem('pcm_history')||'[]');$('historyList').innerHTML=arr.length?arr.map((x,i)=>`<div class="item"><b>${x.vehicle.plate||'Sans immatriculation'}</b> — ${x.vehicle.make||''} ${x.vehicle.model||''}<div class="muted">${x.vehicle.date||''} · ${x.vehicle.type||''} · ${(x.defects||[]).length} défaut(s) · ${x.vehicle.mileage||'Km non renseigné'}</div><div class="actions" style="margin-top:8px"><button onclick="reviewHistory(${i})">👁️ Revoir le rapport</button><button class="primary" onclick="editHistory(${i})">✏️ Modifier</button><button onclick="deleteHistory(${i})">Supprimer</button></div></div>`).join(''):'Aucun contrôle enregistré.'}
+window.reviewHistory=i=>{const x=JSON.parse(localStorage.getItem('pcm_history')||'[]')[i];if(x)showReport(x)};
+window.editHistory=i=>{const x=JSON.parse(localStorage.getItem('pcm_history')||'[]')[i];if(!x)return;editingHistoryIndex=i;Object.entries(x.vehicle).forEach(([k,v])=>{if($(k))$(k).value=v||''});states={...(x.states||{})};defects=JSON.parse(JSON.stringify(x.defects||[]));renderCategories();renderDefects();$('checkArea').classList.remove('hidden');$('vehicleBadge').textContent=x.vehicle.plate||x.vehicle.model||'Deux-roues';$('historyView').classList.add('hidden');$('newView').classList.remove('hidden');$('tabNew').className='primary';$('tabHistory').className=''};
+window.deleteHistory=i=>{if(!confirm('Supprimer ce contrôle de l’historique ?'))return;let a=JSON.parse(localStorage.getItem('pcm_history')||'[]');a.splice(i,1);localStorage.setItem('pcm_history',JSON.stringify(a));renderHistory()};
+renderHistory();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker non disponible:', err));
+  });
+}
+</script>
+</body></html>

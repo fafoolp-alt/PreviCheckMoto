@@ -1,0 +1,34 @@
+PRÉVI CHECK MOTO — VERSION GITHUB V3
+
+CONTENU À PUBLIER
+- index.html
+- manifest.webmanifest
+- sw.js
+- icon-192.png
+- icon-512.png
+
+PUBLICATION SUR GITHUB PAGES
+1. Crée un dépôt GitHub séparé, par exemple : PreviCheckMoto.
+2. À la racine du dépôt, envoie les 5 fichiers ci-dessus (pas le ZIP).
+3. Dans Settings > Pages :
+   - Source : Deploy from a branch
+   - Branch : main
+   - Folder : / (root)
+   - Save
+4. Attends que le déploiement GitHub Pages soit terminé.
+5. L'adresse sera de la forme :
+   https://TON-PSEUDO.github.io/PreviCheckMoto/
+
+UTILISATION SUR ANDROID
+Ouvre l'adresse dans Chrome. Menu ⋮ > Installer l'application
+ou Ajouter à l'écran d'accueil.
+
+UTILISATION SUR IPHONE / IPAD
+Ouvre l'adresse dans Safari. Bouton Partager > Sur l'écran d'accueil > Ajouter.
+
+IMPORTANT
+- GitHub Pages doit servir le site en HTTPS pour le service worker et l'installation PWA.
+- Les contrôles et l'historique sont stockés localement dans le navigateur/appareil.
+- Les données ne sont pas synchronisées entre appareils.
+- Après une mise à jour, ferme puis rouvre l'application si l'ancienne version reste en cache.
+- Ce logiciel sert à une pré-inspection atelier et ne remplace pas un contrôle technique réglementaire.
